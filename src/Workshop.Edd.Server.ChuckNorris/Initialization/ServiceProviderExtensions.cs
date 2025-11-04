@@ -1,4 +1,4 @@
-namespace Workshop.Edd.Server.Initialization;
+namespace Workshop.Edd.Server.ChuckNorris.Initialization;
 
 public static class ServiceProviderExtensions
 {

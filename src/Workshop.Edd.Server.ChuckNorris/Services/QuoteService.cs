@@ -1,16 +1,14 @@
-using Workshop.Edd.Server.Api.ChuckNorris;
+using Workshop.Edd.Server.ChuckNorris.Api.ChuckNorris;
 
-namespace Workshop.Edd.Server.Services;
+namespace Workshop.Edd.Server.ChuckNorris.Services;
 
 public class QuoteService(IChuckNorrisResource resource, ILogger<QuoteService> logger)
 {
     private readonly List<string> _chuckNorrisQuotes = new ();
-    private readonly List<string> _otherQuotes = new ();
 
     public async Task InitializeAsync(CancellationToken cancellationToken)
     {
         await CollectChuckNorrisJokes(10);
-        CollectOtherQuotes(10);
     }
     
     public string RetrieveRandomChuckNorrisQuote() 
@@ -20,14 +18,6 @@ public class QuoteService(IChuckNorrisResource resource, ILogger<QuoteService> l
 
         logger.LogInformation("Retrieved random Chuck Norris quote: \"{Quote}\"", randomQuote);
         
-        return randomQuote;
-    }
-    
-    public string RetrieveRandomOtherQuote() {
-        var randomIndex = new Random().Next(_otherQuotes.Count);
-        var randomQuote = _otherQuotes[randomIndex];
-
-        logger.LogInformation("Retrieved random other quote: \"{Quote}\"", randomQuote);
         return randomQuote;
     }
     
@@ -47,24 +37,5 @@ public class QuoteService(IChuckNorrisResource resource, ILogger<QuoteService> l
     {
         logger.LogInformation("Adding ChuckNorris joke to quotes: \"{Joke}\"", joke.Value);
         _chuckNorrisQuotes.Add(joke.Value);
-    }
-
-    private void CollectOtherQuotes(int numberOfJokes)
-    {
-        logger.LogInformation("Collecting {NumberOfJokes} Other quotes...", numberOfJokes);
-        
-        for (var counter = 0; counter < numberOfJokes; counter++) 
-        {
-            StoreOtherQuote($"Some stupid other quote with number '{counter}'");
-        }
-        
-        logger.LogInformation("Collecting Chuck Norris jokes completed!");
-    }
-
-    private void StoreOtherQuote(string quote) 
-    {
-        logger.LogInformation("Adding Other quote to quotes: \"{Quote}\"", quote);
-        
-        _otherQuotes.Add(quote);
     }
 }

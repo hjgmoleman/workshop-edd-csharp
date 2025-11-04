@@ -11,8 +11,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Workshop.Edd.Client\Workshop.Edd.Client.csproj" />
-        <ProjectReference Include="..\Workshop.Edd.Server\Workshop.Edd.Server.csproj" />
+        <ProjectReference Include="..\Workshop.Edd.Client.ChuckNorris\Workshop.Edd.Client.ChuckNorris.csproj" />
+        <ProjectReference Include="..\Workshop.Edd.Client.Other\Workshop.Edd.Client.Other.csproj" />
+        <ProjectReference Include="..\Workshop.Edd.Server.ChuckNorris\Workshop.Edd.Server.ChuckNorris.csproj" />
+        <ProjectReference Include="..\Workshop.Edd.Server.Other\Workshop.Edd.Server.Other.csproj" />
     </ItemGroup>
 
     <ItemGroup>

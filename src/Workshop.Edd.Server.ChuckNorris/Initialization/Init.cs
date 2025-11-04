@@ -1,7 +1,7 @@
-using Workshop.Edd.Server.Api;
-using Workshop.Edd.Server.Services;
+using Workshop.Edd.Server.ChuckNorris.Api;
+using Workshop.Edd.Server.ChuckNorris.Services;
 
-namespace Workshop.Edd.Server.Initialization;
+namespace Workshop.Edd.Server.ChuckNorris.Initialization;
 
 public static class Init
 {

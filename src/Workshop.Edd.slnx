@@ -1,7 +1,13 @@
 ﻿<Solution>
+  <Folder Name="/ChuckNorris/">
+    <Project Path="Workshop.Edd.Client.ChuckNorris\Workshop.Edd.Client.ChuckNorris.csproj" Type="Classic C#" />
+    <Project Path="Workshop.Edd.Server.ChuckNorris\Workshop.Edd.Server.ChuckNorris.csproj" Type="Classic C#" />
+  </Folder>
+  <Folder Name="/Other/">
+    <Project Path="Workshop.Edd.Client.Other\Workshop.Edd.Client.Other.csproj" Type="Classic C#" />
+    <Project Path="Workshop.Edd.Server.Other\Workshop.Edd.Server.Other.csproj" Type="Classic C#" />
+  </Folder>
   <Project Path="Workshop.Edd.AppHost\Workshop.Edd.AppHost.csproj" Type="Classic C#" />
-  <Project Path="Workshop.Edd.Client\Workshop.Edd.Client.csproj" Type="Classic C#" />
   <Project Path="Workshop.Edd.Models\Workshop.Edd.Models.csproj" Type="Classic C#" />
-  <Project Path="Workshop.Edd.Server\Workshop.Edd.Server.csproj" Type="Classic C#" />
   <Project Path="Workshop.Edd.ServiceDefaults\Workshop.Edd.ServiceDefaults.csproj" Type="Classic C#" />
 </Solution>

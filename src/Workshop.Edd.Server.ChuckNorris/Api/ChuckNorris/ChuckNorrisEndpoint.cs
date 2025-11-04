@@ -1,4 +1,4 @@
-namespace Workshop.Edd.Server.Api.ChuckNorris;
+namespace Workshop.Edd.Server.ChuckNorris.Api.ChuckNorris;
 
 public static class ChuckNorrisEndpoint
 {

@@ -1,6 +1,6 @@
 using Refit;
 
-namespace Workshop.Edd.Server.Api.ChuckNorris;
+namespace Workshop.Edd.Server.ChuckNorris.Api.ChuckNorris;
 
 public interface IChuckNorrisResource
 {

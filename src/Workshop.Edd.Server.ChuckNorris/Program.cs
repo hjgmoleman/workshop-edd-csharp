@@ -1,8 +1,8 @@
 using NCronJob;
 using Refit;
-using Workshop.Edd.Server.Api.ChuckNorris;
-using Workshop.Edd.Server.Initialization;
-using Workshop.Edd.Server.Services;
+using Workshop.Edd.Server.ChuckNorris.Api.ChuckNorris;
+using Workshop.Edd.Server.ChuckNorris.Initialization;
+using Workshop.Edd.Server.ChuckNorris.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,8 +15,7 @@ builder.AddKafkaProducer<string, string>("kafka");
 // configure scheduled jobs
 builder.Services.AddNCronJob(options =>
 {
-    options.AddJob<ChuckNorrisQuoteShoutingService>(job => job.WithCronExpression("0/15 * * * * *"));
-    options.AddJob<OtherQuoteShoutingService>(job => job.WithCronExpression("0/10 * * * * *"));
+    options.AddJob<QuoteShoutingService>(job => job.WithCronExpression("0/15 * * * * *"));
 });
 
 builder.Services.AddRefitClient<IChuckNorrisResource>()
