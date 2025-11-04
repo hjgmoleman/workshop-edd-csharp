@@ -7,11 +7,7 @@ using Workshop.Edd.Models;
 
 namespace Workshop.Edd.Client.ChuckNorris.Services;
 
-internal sealed class QuoteConsumer(
-    IOptions<KafkaOptions> options, 
-    QuoteService service,
-    ILogger<QuoteConsumer> logger
-    ) : BackgroundService
+internal sealed class QuoteConsumer(IOptions<KafkaOptions> options) : BackgroundService
 {
     private readonly KafkaOptions _options = options.Value;
     
@@ -22,37 +18,18 @@ internal sealed class QuoteConsumer(
 
         var consumerConfig = GetConsumerConfig();
         using var consumer = new ConsumerBuilder<string, string>(consumerConfig).Build();
-            
-        consumer.Subscribe(_options.Topic);
 
         try
         {
             while (!stoppingToken.IsCancellationRequested)
             {
-                var result = consumer.Consume(stoppingToken);
-                if (ShouldProcess(result.Message))
-                {
-                    var quoteEvent = QuoteEvent.FromJson(result.Message.Value);
-                    service.ProcessChuckNorrisQuote(quoteEvent);
-                }
                 
-                logger.LogInformation("Consuming Result: {Key} - {Value}", result.Message.Key, result.Message.Value);
             }
         }
         finally
         {
-            // Ensure the consumer leaves the group cleanly and final offsets are committed.
             consumer.Close();
         }
-    }
-
-    private static bool ShouldProcess(Message<string, string> message)
-    {
-        var quoteTypeHeader = message.Headers
-            .FirstOrDefault(x => x.Key == "quote-type");
-
-        return (quoteTypeHeader is not null) &&
-               System.Text.Encoding.UTF8.GetString(quoteTypeHeader.GetValueBytes()) == nameof(QuoteType.ChuckNorris);
     }
 
     private ConsumerConfig GetConsumerConfig()
