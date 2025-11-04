@@ -1,14 +1,14 @@
-﻿using Confluent.Kafka;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Workshop.Edd.Client.ChuckNorris.Configuration;
 using Workshop.Edd.Client.ChuckNorris.Services;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.AddKafkaConsumer<string, string>("kafka", static options =>
+
+builder.Services.Configure<KafkaOptions>(cfg =>
 {
-   options.Config.EnableAutoCommit = true;
-   options.Config.GroupId = "quotes-consumers";
-   options.Config.AutoOffsetReset = AutoOffsetReset.Earliest;
+   builder.Configuration.GetSection("Kafka").Bind(cfg);
 });
 
 builder.Services.AddHostedService<QuoteConsumer>();
